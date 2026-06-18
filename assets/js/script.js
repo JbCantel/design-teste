@@ -67,9 +67,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function initServiceReveal() {
+    if (prefersReducedMotion || !window.gsap || !window.ScrollTrigger) return;
+    gsap.from('.service-card', {
+      y: 30,
+      opacity: 0,
+      duration: 0.5,
+      ease: 'power2.out',
+      stagger: 0.12,
+      scrollTrigger: {
+        trigger: '.services__grid',
+        start: 'top 80%',
+      },
+    });
+  }
+
   // INIT:FUNCTIONS
 
   initHeroMotion();
+  initServiceReveal();
 
   // INIT:CALLS
 });
