@@ -292,6 +292,7 @@ img { max-width: 100%; display: block; }
   border-radius: 4px;
   cursor: ew-resize;
   user-select: none;
+  touch-action: none;
 }
 .compare__after, .compare__before {
   position: absolute;
