@@ -151,6 +151,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function initMagneticButton() {
+    const btn = document.querySelector('[data-magnetic]');
+    if (!btn || prefersReducedMotion || !window.gsap) return;
+
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      gsap.to(btn, { x: x * 0.3, y: y * 0.3, duration: 0.3, ease: 'power2.out' });
+    });
+    btn.addEventListener('mouseleave', () => {
+      gsap.to(btn, { x: 0, y: 0, duration: 0.4, ease: 'power2.out' });
+    });
+  }
+
   // INIT:FUNCTIONS
 
   initHeroMotion();
@@ -158,6 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initBeforeAfter();
   initCounters();
   initTestimonials();
+  initMagneticButton();
 
   // INIT:CALLS
 });
