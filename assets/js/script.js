@@ -33,7 +33,43 @@ document.addEventListener('DOMContentLoaded', () => {
     gsap.registerPlugin(ScrollTrigger);
   }
 
+  function initHeroMotion() {
+    const title = document.querySelector('.hero__title');
+    if (!title || !window.Splitting) return;
+
+    Splitting({ target: title, by: 'chars' });
+
+    if (prefersReducedMotion || !window.gsap) return;
+
+    gsap.from(title.querySelectorAll('.char'), {
+      yPercent: 100,
+      opacity: 0,
+      duration: 0.6,
+      ease: 'power3.out',
+      stagger: 0.02,
+      delay: 0.2,
+    });
+    gsap.from('.hero__subtitle, .hero__cta', {
+      y: 20,
+      opacity: 0,
+      duration: 0.6,
+      ease: 'power2.out',
+      delay: 0.8,
+      stagger: 0.1,
+    });
+    gsap.to('.hero__scroll-cue span', {
+      y: 10,
+      opacity: 0.3,
+      duration: 0.9,
+      repeat: -1,
+      yoyo: true,
+      ease: 'power1.inOut',
+    });
+  }
+
   // INIT:FUNCTIONS
+
+  initHeroMotion();
 
   // INIT:CALLS
 });
