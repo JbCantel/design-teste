@@ -166,6 +166,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function initContactForm() {
+    const form = document.querySelector('[data-contact-form]');
+    const feedback = document.querySelector('[data-form-feedback]');
+    if (!form || !feedback) return;
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        feedback.textContent = 'Preencha todos os campos obrigatórios.';
+        return;
+      }
+      feedback.textContent = 'Lorem ipsum — formulário de teste, nenhum dado foi enviado.';
+      form.reset();
+    });
+  }
+
   // INIT:FUNCTIONS
 
   initHeroMotion();
@@ -174,6 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCounters();
   initTestimonials();
   initMagneticButton();
+  initContactForm();
 
   // INIT:CALLS
 });
