@@ -82,10 +82,35 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function initBeforeAfter() {
+    const compare = document.querySelector('[data-compare]');
+    const wrap = document.querySelector('[data-compare-before-wrap]');
+    const handle = document.querySelector('[data-compare-handle]');
+    if (!compare || !wrap || !handle) return;
+
+    let dragging = false;
+
+    function setPosition(clientX) {
+      const rect = compare.getBoundingClientRect();
+      let percent = ((clientX - rect.left) / rect.width) * 100;
+      percent = Math.max(0, Math.min(100, percent));
+      wrap.style.width = `${percent}%`;
+      handle.style.left = `${percent}%`;
+    }
+
+    handle.addEventListener('pointerdown', () => { dragging = true; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    window.addEventListener('pointermove', (e) => {
+      if (dragging) setPosition(e.clientX);
+    });
+    compare.addEventListener('click', (e) => setPosition(e.clientX));
+  }
+
   // INIT:FUNCTIONS
 
   initHeroMotion();
   initServiceReveal();
+  initBeforeAfter();
 
   // INIT:CALLS
 });
