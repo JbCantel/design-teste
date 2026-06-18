@@ -81,4 +81,4 @@ design-teste/
 
 ## Notas de versionamento
 
-Esta pasta de projeto ainda não é um repositório git (o usuário está em processo de aprendizado de Git, conforme CLAUDE.md). O spec foi salvo em disco, mas não commitado — sem repo para commitar.
+Um repositório git local foi inicializado nesta pasta especificamente para viabilizar o processo de implementação por subagents (revisão por diff a cada task). É uso interno da ferramenta — não faz parte do fluxo de Git que o usuário ainda está aprendendo, conforme CLAUDE.md.

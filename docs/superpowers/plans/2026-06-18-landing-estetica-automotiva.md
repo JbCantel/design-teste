@@ -263,7 +263,10 @@ Expected: page renders solid white with a fixed transparent header showing "AUTO
 
 - [ ] **Step 5: Commit**
 
-No git repository exists yet in this folder. Skip commit for this task (and all subsequent tasks) — see "Notas de versionamento" in the design spec. If the user later runs `git init` in `design-teste/`, the first commit should include everything built so far.
+```bash
+git add index.html assets/css/style.css assets/js/script.js
+git commit -m "feat: scaffold project, CDN libs, design tokens, smooth scroll init"
+```
 
 ---
 
@@ -400,7 +403,10 @@ Refresh the Live Server page. Expected: fullscreen hero with the Unsplash car im
 
 - [ ] **Step 4: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5.
+```bash
+git add index.html assets/css/style.css
+git commit -m "feat: add hero section markup and static styles"
+```
 
 ---
 
@@ -463,7 +469,10 @@ Refresh the page. Expected: on load, the hero headline letters animate in from b
 
 - [ ] **Step 4: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5.
+```bash
+git add assets/js/script.js
+git commit -m "feat: add hero text reveal and scroll-cue animation"
+```
 
 ---
 
@@ -623,7 +632,10 @@ Refresh. Expected: a thin black strip with red scrolling text right under the he
 
 - [ ] **Step 6: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5.
+```bash
+git add index.html assets/css/style.css assets/js/script.js
+git commit -m "feat: add marquee strip and services section"
+```
 
 ---
 
@@ -774,7 +786,10 @@ Refresh. Expected: a black section with a 16:9 image comparator. Dragging the re
 
 - [ ] **Step 6: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5.
+```bash
+git add index.html assets/css/style.css assets/js/script.js
+git commit -m "feat: add before/after gallery comparator"
+```
 
 ---
 
@@ -898,7 +913,10 @@ Refresh and scroll to the "Diferenciais" section. Expected: image on one side, t
 
 - [ ] **Step 6: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5.
+```bash
+git add index.html assets/css/style.css assets/js/script.js
+git commit -m "feat: add differentiators section with animated counters"
+```
 
 ---
 
@@ -994,7 +1012,10 @@ Refresh and scroll to "Depoimentos". Expected: a Swiper carousel showing 1 card 
 
 - [ ] **Step 6: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5.
+```bash
+git add index.html assets/css/style.css assets/js/script.js
+git commit -m "feat: add testimonials carousel"
+```
 
 ---
 
@@ -1073,7 +1094,10 @@ Refresh and scroll to the black CTA band. Expected: moving the mouse over the re
 
 - [ ] **Step 6: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5.
+```bash
+git add index.html assets/css/style.css assets/js/script.js
+git commit -m "feat: add final CTA section with magnetic button"
+```
 
 ---
 
@@ -1191,7 +1215,10 @@ Refresh and scroll to "Contato". Expected: two-column layout (info + form) colla
 
 - [ ] **Step 6: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5.
+```bash
+git add index.html assets/css/style.css assets/js/script.js
+git commit -m "feat: add visual-only contact section"
+```
 
 ---
 
@@ -1286,7 +1313,10 @@ Refresh. Expected: black footer with logo, nav links, and copyright text. A red 
 
 - [ ] **Step 5: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5.
+```bash
+git add index.html assets/css/style.css
+git commit -m "feat: add footer and WhatsApp floating button"
+```
 
 ---
 
@@ -1339,7 +1369,10 @@ Scroll from top to bottom at 1440px width and confirm the palette rule from the 
 
 - [ ] **Step 6: Commit**
 
-Skipped (no git repo) — see Task 1 Step 5. If the user initializes a git repository at any point, this is the natural point to make the first commit, since all 11 tasks together produce the complete, working page described in the spec.
+```bash
+git add assets/css/style.css
+git commit -m "polish: add grain texture overlay; QA pass on responsiveness, reduced-motion, and links"
+```
 
 ---
 
