@@ -365,3 +365,17 @@ img { max-width: 100%; display: block; }
   .differentiators__grid { grid-template-columns: 1fr; }
   .stats { flex-wrap: wrap; gap: var(--space-md); }
 }
+
+/* ===== TESTIMONIALS ===== */
+.testimonials { padding: var(--space-xl) 0; background: var(--color-white); }
+.testimonials-swiper { padding-bottom: var(--space-lg); }
+.testimonial-card {
+  background: var(--color-white-pure);
+  border: 1px solid var(--color-gray-200);
+  padding: var(--space-md);
+  height: auto;
+}
+.testimonial-card__stars { color: var(--color-red); margin-bottom: var(--space-sm); letter-spacing: 0.1em; }
+.testimonial-card p { color: var(--color-black); margin-bottom: var(--space-sm); }
+.testimonial-card__name { font-family: var(--font-display); font-size: 0.85rem; color: var(--color-gray-600); }
+.testimonials-swiper .swiper-pagination-bullet-active { background: var(--color-red); }

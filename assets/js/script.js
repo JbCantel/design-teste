@@ -138,12 +138,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function initTestimonials() {
+    if (!window.Swiper || !document.querySelector('.testimonials-swiper')) return;
+    new Swiper('.testimonials-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 24,
+      pagination: { el: '.swiper-pagination', clickable: true },
+      breakpoints: {
+        768: { slidesPerView: 2 },
+        1024: { slidesPerView: 3 },
+      },
+    });
+  }
+
   // INIT:FUNCTIONS
 
   initHeroMotion();
   initServiceReveal();
   initBeforeAfter();
   initCounters();
+  initTestimonials();
 
   // INIT:CALLS
 });
