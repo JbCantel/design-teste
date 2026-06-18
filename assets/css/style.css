@@ -342,3 +342,26 @@ img { max-width: 100%; display: block; }
 }
 .compare__label--before { left: var(--space-sm); }
 .compare__label--after { right: var(--space-sm); }
+
+/* ===== DIFFERENTIATORS ===== */
+.differentiators { padding: var(--space-xl) 0; }
+.differentiators__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-lg);
+  align-items: center;
+}
+.differentiators__image img { border-radius: 4px; }
+.differentiators__text { color: var(--color-gray-600); margin: var(--space-md) 0 var(--space-lg); }
+.stats { display: flex; gap: var(--space-lg); }
+.stat { display: flex; flex-direction: column; }
+.stat__number {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--color-red);
+}
+.stat__label { font-size: 0.85rem; color: var(--color-gray-600); text-transform: uppercase; letter-spacing: 0.05em; }
+@media (max-width: 768px) {
+  .differentiators__grid { grid-template-columns: 1fr; }
+  .stats { flex-wrap: wrap; gap: var(--space-md); }
+}

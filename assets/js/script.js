@@ -106,11 +106,44 @@ document.addEventListener('DOMContentLoaded', () => {
     compare.addEventListener('click', (e) => setPosition(e.clientX));
   }
 
+  function initCounters() {
+    const stats = document.querySelectorAll('[data-count-to]');
+    if (!stats.length) return;
+
+    function animateCount(el) {
+      const target = parseInt(el.dataset.countTo, 10);
+      if (prefersReducedMotion || !window.gsap) {
+        el.textContent = target;
+        return;
+      }
+      gsap.to(el, {
+        textContent: target,
+        duration: 1.2,
+        ease: 'power1.out',
+        snap: { textContent: 1 },
+      });
+    }
+
+    if (!window.ScrollTrigger) {
+      stats.forEach(animateCount);
+      return;
+    }
+    stats.forEach((el) => {
+      ScrollTrigger.create({
+        trigger: el,
+        start: 'top 85%',
+        once: true,
+        onEnter: () => animateCount(el),
+      });
+    });
+  }
+
   // INIT:FUNCTIONS
 
   initHeroMotion();
   initServiceReveal();
   initBeforeAfter();
+  initCounters();
 
   // INIT:CALLS
 });
